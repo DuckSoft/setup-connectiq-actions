@@ -48,7 +48,7 @@ runs:
     - name: Install ConnectIQ device definitions
       if: inputs.install-devices == 'true'
       shell: bash
-      run: ${{ github.action_path }}/install-devices.sh
+      run: cd "${{ github.action_path }}" && ./bundle-devices.sh && ./install-devices.sh
 
     - name: Install simulator dependencies
       if: inputs.install-simulator-dependencies == 'true'

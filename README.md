@@ -211,8 +211,22 @@ above. Setup workflows should not leave background simulator processes running.
 
 This section is for maintainers of this action. Garmin's SDK Manager currently
 provides device definitions through its GUI rather than a headless download.
-Install all devices locally with SDK Manager, run `./update-devices.sh`, and
-commit the updated `devices.tar.gz`.
+Keep the committed definitions in one or more archives named `devices??.tar.gz`,
+such as `devices01.tar.gz` and `devices02.tar.gz`. Each part should contain
+distinct device folders. The bundler includes every archive matching that
+pattern, without requiring sequential numbering or checking for missing parts.
+
+Keep each archive below GitHub's 100 MiB per-file limit. For efficient use of
+that limit, aim to pack each archive close to 100 MiB; smaller archives with
+the correct name work too.
+
+Run `./bundle-devices.sh` from the repository root to unpack all numbered parts
+into a temporary directory and create `devices.tar.gz` in the current directory.
+The action runs the bundler and installer together automatically; only the
+numbered parts need to be committed. To refresh definitions, install all
+devices locally with SDK Manager and run
+`./update-devices.sh` to create a full archive, then distribute its device
+folders among the numbered archives.
 
 ## Credits
 
